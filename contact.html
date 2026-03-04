@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact – VØID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">VØID</div>
+    <nav>
+      <a href="index.html">New</a>
+      <a href="index.html">Shop</a>
+      <a href="index.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="#cart" class="cart-icon" aria-label="Panier">🛒</a>
+    </nav>
+  </header>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <h1>Contactez-nous</h1>
+    <p>📧 Email : contact@voidstreetwear.com</p>
+    <p>📞 Téléphone : +212 600 000 000</p>
+    <p>🏢 Adresse : 123 Rue Streetwear, Casablanca, Maroc</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 VØID – Streetwear Brand</p>
+  </footer>
+</body>
+<script>
+  // Récupère tous les boutons "Ajouter au panier"
+  const addToCartButtons = document.querySelectorAll('.shop-card button');
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  addToCartButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const card = button.parentElement;
+      const product = {
+        name: card.querySelector('h3').innerText,
+        img: card.querySelector('img').src
+      };
+      cart.push(product);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${product.name} a été ajouté au panier !`);
+    });
+  });
+
+  // Redirection du logo vers l'accueil
+  const logo = document.querySelector('.logo');
+  logo.addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+
+  // Redirection panier
+  const cartIcon = document.querySelector('.cart-icon');
+  cartIcon.addEventListener('click', () => {
+    window.location.href = 'cart.html';
+  });
+</script>
+</html>

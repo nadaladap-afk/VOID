@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>VØID – Panier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">VØID</div>
+    <nav>
+      <a href="index.html">New</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="#cart" class="cart-icon">🛒</a>
+    </nav>
+  </header>
+
+  <section class="cart-section">
+    <h2>Mon Panier</h2>
+    <div id="cart-items"></div>
+    <h3 id="cart-total"></h3>
+    <button id="checkout-btn">Passer commande</button>
+  </section>
+
+  <footer>
+    <p>© 2026 VØID – Streetwear Brand</p>
+  </footer>
+<script>
+const cartItemsContainer = document.getElementById('cart-items');
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Fonction pour afficher le panier
+function renderCart() {
+  if(cart.length === 0){
+  cartItemsContainer.innerHTML = "<p>Votre panier est vide 😢</p>";
+  updateTotal(); 
+  return;
+}
+
+  cartItemsContainer.innerHTML = cart.map((item, index) => `
+    <div class="cart-item" data-index="${index}" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:10px;">
+      
+      <!-- Partie gauche : image + infos -->
+      <div style="display:flex; align-items:center; gap:20px;">
+        <img src="${item.img}" alt="${item.name}" style="width:100px; height:100px; object-fit:cover; border-radius:10px;">
+        <div>
+          <span style="font-weight:700;">${item.name}</span><br>
+          <strong>${item.price}</strong>
+        </div>
+      </div>
+
+      <!-- Partie droite : quantité + supprimer -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <input type="number" min="1" value="${item.quantity || 1}" class="qty-input" style="width:60px; padding:5px; text-align:center;">
+        <button class="remove-btn" style="padding:5px 10px; cursor:pointer;">Supprimer</button>
+
+      </div>
+
+    </div>
+  `).join('');
+
+  
+  // événements quantité
+  const qtyInputs = document.querySelectorAll('.qty-input');
+  qtyInputs.forEach(input => {
+   input.addEventListener('input', (e) => {
+  const index = e.target.closest('.cart-item').dataset.index;
+  const value = parseInt(e.target.value);
+
+  if(value < 1){
+    e.target.value = 1;
+    cart[index].quantity = 1;
+  } else {
+    cart[index].quantity = value;
+  }
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateTotal(); 
+});
+  });
+
+  // événements supprimer
+  const removeBtns = document.querySelectorAll('.remove-btn');
+  removeBtns.forEach(btn => {
+   btn.addEventListener('click', (e) => {
+  const index = e.target.closest('.cart-item').dataset.index;
+
+  cart.splice(index, 1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+
+  renderCart(); 
+});
+  });
+}
+
+// On appelle la fonction pour afficher le panier
+renderCart();
+updateTotal();
+
+// Redirection logo vers accueil
+const logo = document.querySelector('.logo');
+logo.addEventListener('click', () => window.location.href = 'index.html');
+function updateTotal() {
+  let total = 0;
+
+  cart.forEach(item => {
+    const priceNumber = parseFloat(item.price.replace(/[^0-9]/g, ''));
+    total += priceNumber * (item.quantity || 1);
+  });
+
+  const totalElement = document.getElementById('cart-total');
+
+ if(cart.length > 0){
+  totalElement.textContent = "Total : " + total + " MAD";
+  document.getElementById('checkout-btn').style.display = "inline-block";
+} else {
+  totalElement.textContent = "";
+  document.getElementById('checkout-btn').style.display = "none";
+}
+}
+</script>
+</body>
+</html>

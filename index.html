@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>VØID – Streetwear</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">VØID</div>
+    <nav>
+      <button class="new-btn">New</button>
+       <a href="shop.html">Shop</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+     <a href="#cart" class="cart-icon" aria-label="Panier">🛒</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>WINTER DROP</h1>
+      <p>Streetwear moderne. Minimal. Audacieux.</p>
+      <a href="shop.html"><button>Shop now</button></a>
+    </div>
+  </section>
+
+  <!-- PRODUITS -->
+  <section class="products">
+    <h2>Popular</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://i.pinimg.com/1200x/61/84/5f/61845f7dd1ad11efe6e9b5a2ed2bd263.jpg" alt="">
+        <h3>Winter Flow</h3>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.pinimg.com/736x/af/6b/df/af6bdf7d27488f653c2daade58653d33.jpg" alt="">
+        <h3>Hight Hopes</h3>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.pinimg.com/1200x/11/9b/e9/119be9c40bdc78fe0802ba24c2db7aea.jpg" alt="">
+        <h3>Street Jacket</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section class="lookbook">
+    <h2>Lookbook</h2>
+    <div class="lookbook-grid">
+      <img src="https://i.pinimg.com/1200x/5a/25/2f/5a252f8e3e73f2ecfc537682bd8e7833.jpg" alt="">
+      <img src="https://i.pinimg.com/1200x/2d/4b/b9/2d4bb98183bec87b5c2499aa0c77320a.jpg" alt="">
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 VØID – Streetwear Brand</p>
+  </footer>
+  <script>
+  // Ton code existant pour le panier, logo, etc.
+  const addToCartButtons = document.querySelectorAll('.shop-card button');
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  addToCartButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const card = button.parentElement;
+      const product = {
+        name: card.querySelector('h3').innerText,
+        img: card.querySelector('img').src
+      };
+      cart.push(product);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${product.name} a été ajouté au panier !`);
+    });
+  });
+
+  // Redirection du logo vers l'accueil
+  const logo = document.querySelector('.logo');
+  logo.addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+
+  // Redirection panier
+  const cartIcon = document.querySelector('.cart-icon');
+  cartIcon.addEventListener('click', () => {
+    window.location.href = 'cart.html';
+  });
+
+  // ✅ Redirection bouton "New"
+  const newButton = document.querySelector('.new-btn');
+  newButton.addEventListener('click', () => {
+    window.location.href = 'coming-soon.html';
+  });
+</script>
+</body>
+</html>
+  

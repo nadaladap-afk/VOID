@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us – VØID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">VØID</div>
+    <nav>
+      <a href="index.html">New</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="#cart" class="cart-icon">🛒</a>
+    </nav>
+  </header>
+
+  <!-- ABOUT US -->
+  <section class="about" style="padding: 100px 60px; text-align: center;">
+    <h1>À propos de VØID</h1>
+    <p>VØID est une marque de streetwear moderne et minimaliste, créée pour ceux qui veulent se démarquer avec audace et simplicité.</p>
+    <p>Notre mission est de proposer des vêtements de qualité, confortables et stylés, pour toutes les occasions.</p>
+    <p>Basés à Casablanca, Maroc, nous collaborons avec des designers passionnés pour créer des collections uniques.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 VØID – Streetwear Brand</p>
+  </footer>
+
+  <script>
+    // Redirection du logo vers l'accueil
+    const logo = document.querySelector('.logo');
+    logo.addEventListener('click', () => window.location.href = 'index.html');
+
+    // Redirection panier
+    const cartIcon = document.querySelector('.cart-icon');
+    cartIcon.addEventListener('click', () => window.location.href = 'cart.html');
+  </script>
+</body>
+</html>
