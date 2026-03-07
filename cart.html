@@ -99,6 +99,9 @@ function renderCart() {
 // On appelle la fonction pour afficher le panier
 renderCart();
 updateTotal();
+document.getElementById("checkout-btn").addEventListener("click", function() {
+  window.location.href = "checkout.html";
+});
 
 // Redirection logo vers accueil
 const logo = document.querySelector('.logo');
