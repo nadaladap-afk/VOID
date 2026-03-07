@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>VØID – Commande</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.checkout {
+  padding: 100px 60px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.checkout h2{
+  text-align:center;
+  margin-bottom:40px;
+  letter-spacing:3px;
+}
+
+.checkout-form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.checkout-form input,
+.checkout-form textarea{
+  padding:15px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:16px;
+}
+
+.checkout-form button{
+  padding:15px;
+  background:black;
+  color:white;
+  border:none;
+  font-weight:700;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+.checkout-form button:hover{
+  opacity:0.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">VØID</div>
+<nav>
+<a href="index.html">New</a>
+<a href="shop.html">Shop</a>
+<a href="about.html">About us</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html" class="cart-icon">🛒</a>
+</nav>
+</header>
+
+<section class="checkout">
+
+<h2>Informations de commande</h2>
+
+<form class="checkout-form">
+
+<input type="text" placeholder="Nom" required>
+
+<input type="text" placeholder="Prénom" required>
+
+<input type="text" placeholder="Adresse complète" required>
+
+<input type="tel" placeholder="Numéro de téléphone" required>
+
+<button type="submit">Confirmer la commande</button>
+
+</form>
+
+</section>
+
+<footer>
+<p>© 2026 VØID – Streetwear Brand</p>
+</footer>
+
+<script>
+
+const logo = document.querySelector('.logo');
+
+logo.addEventListener('click', () => {
+window.location.href = "index.html";
+});
+
+</script>
+
+</body>
+</html>
